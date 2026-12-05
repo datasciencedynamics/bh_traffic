@@ -153,6 +153,7 @@ AMBER = colors.HexColor("#eda100")
 
 ## Same thresholds as the app's "What stands out"
 STANDOUT_MIN_N, STANDOUT_MIN_SHARE, STANDOUT_MIN_RATIO = 4, 0.2, 1.5
+STANDOUT_MAX_Q = 0.05  # Benjamini-Hochberg, across every location x category
 
 
 ## Pattern -> what an engineering review would usually look at first. Drawn
@@ -188,6 +189,7 @@ def _standout_row(profile: pd.DataFrame, key: str):
         & (profile.n >= STANDOUT_MIN_N)
         & (profile.share >= STANDOUT_MIN_SHARE)
         & (profile.ratio >= STANDOUT_MIN_RATIO)
+        & (profile.q_value <= STANDOUT_MAX_Q)
         & ~profile.category.isin(["Other", "Other or unknown"])
     ]
     if p.empty:
@@ -241,7 +243,6 @@ def build_brief(
     cw = conc.loc[(outcome, "out-of-sample, citywide")]
     city_share = cw[top_col]
     k = int(cw["top_locations"])
-    k_share = cw["top_locations_share_of_all"]
     cut = meta["train_end"][:4]
     years = meta["eb_window_months"] // 12
     last = _month(meta["last_month"])
@@ -313,7 +314,7 @@ def build_brief(
         stats = [
             (f"{city_share:.0%}",
              f"of {short} after {cut} happened at just {k} intersections, "
-             f"{k_share:.1%} of all crash locations, picked using data through {cut}."),
+             f"the {k} with the most such crashes through {cut}."),
             (f"{oos:.0%}",
              f"of later {short} at the city\u2019s {meta['n_panel_locations']} "
              f"recurring crash sites happened at the fifth of them ranked highest on "
@@ -349,7 +350,8 @@ def build_brief(
         story.append(Paragraph(
             f"Ranked by {by_long}, counting {noun}. \u201cWhat stands out\u201d is the "
             "type of crash or cause most over-represented at that location compared with "
-            f"the whole city, over the last {years} years. It is where a fix would start.",
+            f"the whole city, over the last {years} years, shown only when it is too "
+            "strong to be chance. It is where a fix would start.",
             BODY))
         story.append(Spacer(1, 5 * scale))
         ## number columns: header and values centered on each other

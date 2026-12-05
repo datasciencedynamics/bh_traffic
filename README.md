@@ -241,15 +241,21 @@ crashes. `hotspots.py` tests it three ways (top 20% of locations):
 | In-sample, citywide (naive): top 20% of 1,377 locations | 86% | 90% |
 | Out-of-sample, panel: top 20% of 252 by crashes through 2022, share of 2023 onward | 44% | 47% |
 | Same, with perfect foresight | 50% | 64% |
-| Out-of-sample, citywide: those 50 locations (4.5% of all) vs every later injury crash | 36% | 39% |
+| Out-of-sample, citywide: those 50 locations vs every later injury crash anywhere | 36% | 39% |
 
 The naive view clears 80/20 easily, but it is inflated twice: ranking and
 scoring on the same years rewards one bad year, and hundreds of one-off
 locations pad the denominator. Out of sample, among established
 intersections, it is closer to 20/45, within a few points of perfect
-foresight for all injury crashes. The defensible claim: about 4.5% of crash
-locations, chosen from history alone, account for about a third of the next
-three and a half years of injury crashes citywide.
+foresight for all injury crashes. The defensible claim: the 50 intersections
+with the most injury crashes through 2022 account for about a third of the
+next three and a half years of injury crashes citywide. Those 50 are 4.5% of
+the 1,116 locations with any crash through 2022, but that share is padded by
+one-off locations in the same way as the naive view, so lead with the count
+of intersections, not the share of locations.
+
+This test ranks by raw crash count through 2022, because it asks whether
+crashes concentrate at all. The ranked table below uses the EB estimate.
 
 Outputs: `concentration_through_<month>.csv`, `lorenz_through_<month>.csv`,
 and `lorenz_through_<month>.png` (Lorenz curves, ranked by past crashes vs
@@ -319,10 +325,15 @@ code is missing (about 7% of injury crashes).
 A location's "what stands out" is the type or cause most over-represented
 there relative to the city, called out only with at least 4 crashes, at
 least 20% of the location's injury crashes, and at least 1.5x the citywide
-share. It is descriptive, with no significance test. This is what turns a
-rank into something actionable: Robertson & Wilshire is a left-turn problem
-(46% of injury crashes, 2.9x the city); Beverly Dr & Carmelita is stop-sign
-running (31%, 7.2x).
+share, and only if it passes a one-sided binomial test against the citywide
+share at a Benjamini-Hochberg false discovery rate of 5% (`q_value`), taken
+across every location x category row. The correction matters: picking the
+largest ratio out of about 2,500 comparisons finds patterns by chance. Of the
+top 15 locations, 7 keep a standout after it. This is what turns a rank into
+something actionable: Robertson & Wilshire is a left-turn problem (46% of
+injury crashes, 2.9x the city); Beverly Dr & Carmelita is stop-sign running
+(31%, 7.2x). Beverly & Olympic (left turns, q = 0.29), La Cienega & Wilshire,
+and N Santa Monica & Wilshire do not pass.
 
 ### Before releasing: audit and brief
 

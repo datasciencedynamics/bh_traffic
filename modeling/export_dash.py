@@ -24,7 +24,8 @@ Files
     reporting_rule.csv        injury share in tagged vs untagged reports
     hotspot_profile.csv       per location, injury crashes in the last 5 years:
                               collision type, primary cause, who was involved,
-                              with citywide shares for comparison
+                              with citywide shares for comparison and a
+                              one-sided binomial test (p_value, q_value)
 
 Coordinates
 -----------
@@ -53,6 +54,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import typer
+from scipy.stats import binomtest, false_discovery_control
 from sklearn.linear_model import LogisticRegression
 from sklearn.impute import SimpleImputer
 from sklearn.model_selection import cross_val_score
@@ -435,9 +437,35 @@ def crash_profiles(
         location_key_var, "dimension", "category", "n", "n_location", "share",
         "city_share", "ratio",
     ]
-    return out[cols].sort_values(
+    out = add_significance(out[cols])
+    return out.sort_values(
         [location_key_var, "dimension", "n"], ascending=[True, True, False]
     )
+
+
+def add_significance(profile: pd.DataFrame) -> pd.DataFrame:
+    """Is a category over-represented at a location beyond chance?
+
+    One-sided binomial test of n of n_location against the citywide share,
+    then Benjamini-Hochberg across every location x category row, since the
+    app picks the largest ratio out of thousands of comparisons. Citywide rows
+    and "Other" categories get no test (NaN).
+    """
+    out = profile.copy()
+    test = (out[location_key_var] != "__CITY__") & ~out["category"].isin(
+        ["Other", "Other or unknown"]
+    )
+    t = out.loc[test]
+    p = np.array(
+        [
+            binomtest(int(n), int(m), float(c), alternative="greater").pvalue
+            for n, m, c in zip(t["n"], t["n_location"], t["city_share"])
+        ]
+    )
+    out["p_value"], out["q_value"] = np.nan, np.nan
+    out.loc[test, "p_value"] = p
+    out.loc[test, "q_value"] = false_discovery_control(p)
+    return out
 
 
 @app.command()
@@ -606,7 +634,9 @@ def run(
     prof = crash_profiles(
         P / "df.parquet", P / "df_sans_zero.parquet", panel_end, eb_window_months
     )
-    prof.round(4).to_csv(out_dir / "hotspot_profile.csv", index=False)
+    prof.round({"share": 4, "city_share": 4, "ratio": 4}).to_csv(
+        out_dir / "hotspot_profile.csv", index=False
+    )
 
     ############################################################################
     # Hotspot artifacts written by `make hotspots`
