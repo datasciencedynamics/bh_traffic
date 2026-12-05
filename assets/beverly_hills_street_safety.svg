@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">Beverly Hills Street Safety</title>
+  <desc id="desc">Intersection mark with a breathing hotspot and cars moving in the outer lanes.</desc>
+  <style>
+    .heat, .core, .dot, .car {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .heat { animation: breathe 3.4s ease-in-out infinite; }
+    .core { animation: core 3.4s ease-in-out infinite; }
+    .dot { animation: dot 3.4s ease-in-out infinite; }
+    .east  { animation: east 7.5s linear infinite; }
+    .west  { animation: west 8.2s linear infinite; }
+    .north { animation: north 8.8s linear infinite; }
+    .south { animation: south 7.9s linear infinite; }
+    @keyframes breathe {
+      0%, 100% { opacity: 0.72; transform: scale(0.94); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    @keyframes core {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+    @keyframes dot {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    @keyframes east  { from { transform: translateX(-70px); } to { transform: translateX(540px); } }
+    @keyframes west  { from { transform: translateX(70px); }  to { transform: translateX(-540px); } }
+    @keyframes north { from { transform: translateY(70px); }  to { transform: translateY(-540px); } }
+    @keyframes south { from { transform: translateY(-70px); } to { transform: translateY(540px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .heat, .core, .dot, .car { animation: none; }
+    }
+  </style>
+  <defs>
+    <clipPath id="tile">
+      <rect width="512" height="512" rx="108"/>
+    </clipPath>
+    <radialGradient id="heat" cx="256" cy="256" r="158" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff1e4"/>
+      <stop offset="0.16" stop-color="#ffc49a"/>
+      <stop offset="0.38" stop-color="#ef7a3c"/>
+      <stop offset="0.62" stop-color="#c44522" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#c44522" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="168" y1="168" x2="344" y2="352" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4e2b0"/>
+      <stop offset="0.42" stop-color="#d4b36a"/>
+      <stop offset="1" stop-color="#8c6a34"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f0dba4"/>
+      <stop offset="0.5" stop-color="#c6a15b"/>
+      <stop offset="1" stop-color="#7d5e2e"/>
+    </linearGradient>
+    <g id="car-h">
+      <rect width="34" height="14" rx="4" fill="#1b1d20"/>
+      <rect x="7" y="2" width="12" height="5" rx="1.2" fill="#8ea4b4"/>
+      <rect x="20" y="2" width="7" height="5" rx="1.2" fill="#6e8494"/>
+      <circle cx="8" cy="14" r="2.4" fill="#0c0d0e"/>
+      <circle cx="26" cy="14" r="2.4" fill="#0c0d0e"/>
+    </g>
+    <g id="car-v">
+      <rect width="14" height="34" rx="4" fill="#1b1d20"/>
+      <rect x="2" y="7" width="5" height="12" rx="1.2" fill="#8ea4b4"/>
+      <rect x="2" y="20" width="5" height="7" rx="1.2" fill="#6e8494"/>
+      <circle cx="0" cy="8" r="2.4" fill="#0c0d0e"/>
+      <circle cx="0" cy="26" r="2.4" fill="#0c0d0e"/>
+      <circle cx="14" cy="8" r="2.4" fill="#0c0d0e"/>
+      <circle cx="14" cy="26" r="2.4" fill="#0c0d0e"/>
+    </g>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="#141516"/>
+    <rect x="0" y="188" width="512" height="136" fill="#2b2d31"/>
+    <rect x="188" y="0" width="136" height="512" fill="#2b2d31"/>
+    <rect x="188" y="188" width="136" height="136" fill="#34373c"/>
+    <g fill="none" stroke="#51545b" stroke-width="3">
+      <path d="M0 188H188M324 188H512M0 324H188M324 324H512"/>
+      <path d="M188 0V188M324 0V188M188 324V512M324 324V512"/>
+    </g>
+    <g fill="#f3efe6">
+      <rect x="206" y="146" width="14" height="34"/><rect x="234" y="146" width="14" height="34"/>
+      <rect x="262" y="146" width="14" height="34"/><rect x="290" y="146" width="14" height="34"/>
+      <rect x="206" y="332" width="14" height="34"/><rect x="234" y="332" width="14" height="34"/>
+      <rect x="262" y="332" width="14" height="34"/><rect x="290" y="332" width="14" height="34"/>
+      <rect x="146" y="206" width="34" height="14"/><rect x="146" y="234" width="34" height="14"/>
+      <rect x="146" y="262" width="34" height="14"/><rect x="146" y="290" width="34" height="14"/>
+      <rect x="332" y="206" width="34" height="14"/><rect x="332" y="234" width="34" height="14"/>
+      <rect x="332" y="262" width="34" height="14"/><rect x="332" y="290" width="34" height="14"/>
+    </g>
+    <g fill="#f3efe6">
+      <rect x="28" y="140" width="118" height="8" rx="1"/>
+      <rect x="366" y="140" width="118" height="8" rx="1"/>
+      <rect x="28" y="364" width="118" height="8" rx="1"/>
+      <rect x="366" y="364" width="118" height="8" rx="1"/>
+      <rect x="140" y="28" width="8" height="118" rx="1"/>
+      <rect x="364" y="28" width="8" height="118" rx="1"/>
+      <rect x="140" y="366" width="8" height="118" rx="1"/>
+      <rect x="364" y="366" width="8" height="118" rx="1"/>
+    </g>
+    <g fill="#d9d4c8">
+      <rect x="24" y="252" width="28" height="8" rx="1"/><rect x="68" y="252" width="28" height="8" rx="1"/>
+      <rect x="112" y="252" width="22" height="8" rx="1"/>
+      <rect x="378" y="252" width="22" height="8" rx="1"/><rect x="416" y="252" width="28" height="8" rx="1"/>
+      <rect x="460" y="252" width="28" height="8" rx="1"/>
+      <rect x="252" y="24" width="8" height="28" rx="1"/><rect x="252" y="68" width="8" height="28" rx="1"/>
+      <rect x="252" y="112" width="8" height="22" rx="1"/>
+      <rect x="252" y="378" width="8" height="22" rx="1"/><rect x="252" y="416" width="8" height="28" rx="1"/>
+      <rect x="252" y="460" width="8" height="28" rx="1"/>
+    </g>
+    <circle class="heat" cx="256" cy="256" r="158" fill="url(#heat)"/>
+
+    <!-- eastbound, lower lane -->
+    <g class="car east" style="animation-delay:-1.2s">
+      <use href="#car-h" x="0" y="300" fill="#1b1d20"/>
+    </g>
+    <g class="car east" style="animation-delay:-4.8s">
+      <use href="#car-h" x="0" y="300"/>
+      <rect x="0" y="300" width="34" height="14" rx="4" fill="#243f34"/>
+      <rect x="7" y="302" width="12" height="5" rx="1.2" fill="#8ea4b4"/>
+    </g>
+    <!-- westbound, upper lane -->
+    <g class="car west" style="animation-delay:-2.4s">
+      <use href="#car-h" x="478" y="198"/>
+      <rect x="478" y="198" width="34" height="14" rx="4" fill="#cfc6b6"/>
+      <rect x="485" y="200" width="12" height="5" rx="1.2" fill="#5d6e7c"/>
+    </g>
+    <g class="car west" style="animation-delay:-6.1s">
+      <use href="#car-h" x="478" y="198"/>
+    </g>
+    <!-- southbound, left lane -->
+    <g class="car south" style="animation-delay:-0.6s">
+      <use href="#car-v" x="198" y="0"/>
+      <rect x="198" y="0" width="14" height="34" rx="4" fill="#1b1d20"/>
+    </g>
+    <g class="car south" style="animation-delay:-4.4s">
+      <use href="#car-v" x="198" y="0"/>
+      <rect x="198" y="0" width="14" height="34" rx="4" fill="#8c6a34"/>
+      <rect x="200" y="7" width="5" height="12" rx="1.2" fill="#f4e2b0"/>
+    </g>
+    <!-- northbound, right lane -->
+    <g class="car north" style="animation-delay:-3.1s">
+      <use href="#car-v" x="300" y="478"/>
+    </g>
+    <g class="car north" style="animation-delay:-7s">
+      <use href="#car-v" x="300" y="478"/>
+      <rect x="300" y="478" width="14" height="34" rx="4" fill="#3a3d44"/>
+    </g>
+
+    <g class="core">
+      <circle cx="256" cy="256" r="46" fill="#e86b34"/>
+      <circle cx="256" cy="256" r="46" fill="none" stroke="url(#brass)" stroke-width="5"/>
+      <circle cx="256" cy="256" r="46" fill="none" stroke="#fff6ee" stroke-width="1.5" opacity="0.7"/>
+    </g>
+    <g class="dot">
+      <circle cx="256" cy="256" r="14" fill="#fff6ee"/>
+      <circle cx="256" cy="256" r="6" fill="#e86b34"/>
+    </g>
+  </g>
+  <rect x="7" y="7" width="498" height="498" rx="102" fill="none" stroke="url(#rim)" stroke-width="3.5"/>
+</svg>

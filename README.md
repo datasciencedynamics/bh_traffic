@@ -2,12 +2,19 @@
   <img src="https://raw.githubusercontent.com/datasciencedynamics/datasciencedynamics.github.io/refs/heads/main/Astro/public/data_science_dynamics_logo.svg" alt="Data Science Dynamics" width="250"/>
 </p>
 
-# Beverly Hills Collision Injury or Fatality Prediction
+<table border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td valign="middle">
+      <h1>Beverly Hills Collision Injury or Fatality Prediction</h1>
+      <p>Machine learning pipeline built on the Beverly Hills Police Department (BHPD) Traffic Bureau collision records published on the City of Beverly Hills Open Data portal (records since January 1, 2015). It predicts which collisions result in injury or death and ranks the intersections where injury crashes keep happening, using Empirical Bayes network screening with an out-of-sample backtest.</p>
+    </td>
+    <td valign="middle" width="200" align="center">
+      <img src="https://raw.githubusercontent.com/datasciencedynamics/bh_traffic/refs/heads/main/assets/beverly_hills_street_safety.svg" alt="Beverly Hills Street Safety" width="200"/>
+    </td>
+  </tr>
+</table>
 
-Machine learning pipeline built on the Beverly Hills Police Department (BHPD)
-Traffic Bureau collision records published on the City of Beverly Hills Open
-Data portal (records since January 1, 2015). Two analyses share one
-preprocessing stage:
+Two analyses share one preprocessing stage:
 
 1. **Severity classifier.** Whether a reported collision results in injury or
    death. Four classifiers (logistic regression, random forest, XGBoost,
